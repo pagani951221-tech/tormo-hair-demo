@@ -9,3 +9,14 @@
     `<a href="${f}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:${f===here?'#fff':'#C9CCC6'};text-decoration:${f===here?'underline':'none'};text-underline-offset:6px;text-decoration-thickness:2px"${f===here?' aria-current="page"':''}>${n}</a>`).join('');
   document.body.prepend(bar);
 }
+// 往下捲時，每段內容淡入滑上來（首屏不動；減少動態或舊瀏覽器就直接顯示）
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const st=document.createElement('style');
+  st.textContent='.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}';
+  document.head.append(st);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1100)}}),{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('main section').forEach(sec=>{
+    let k=[...sec.children];if(k.length===1)k=[...k[0].children];
+    k.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');el.style.transitionDelay=Math.min(i,3)*80+'ms';io.observe(el)});
+  });
+}
