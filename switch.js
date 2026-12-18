@@ -20,3 +20,9 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
     k.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');el.style.transitionDelay=Math.min(i,3)*80+'ms';io.observe(el)});
   });
 }
+// 點選單（價目、設計師…）時順順捲過去，不要直接跳
+{
+  const st=document.createElement('style');
+  st.textContent='@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}[id]{scroll-margin-top:16px}';
+  document.head.append(st);
+}
