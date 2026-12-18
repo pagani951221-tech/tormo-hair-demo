@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>TORMO HAIR SALON｜台中南區剪燙染（預約卡風格・示範網站）</title>
+<meta name="description" content="台中南區福田五街的美髮沙龍。先填一張預約卡：設計師、項目、髮長、時段，參考價自動算好，一鍵傳 LINE。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 預約卡風格：Young 在官網寫「在動手之前，我更想先了解你的需求」。整頁的主角是一張預約前的諮詢卡，霧玫瑰底、深玫瑰棕字，像沙龍櫃台上那張紙卡。 */
+:root{--bg:#F4ECE9;--tint:#EBDCD8;--paper:#FBF6F4;--ink:#2B1D20;--soft:#6A5156;--rose:#7A3E48;--rose-d:#5F2F38;--line:#E0CDC8;--m:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.03em;text-autospace:normal;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.serif{font-family:"Noto Serif TC",serif;font-weight:600}
+.lat{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-variant-numeric:lining-nums tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--rose);color:var(--paper);font:700 16px "Noto Sans TC",sans-serif;letter-spacing:.06em;text-decoration:none;border:0;cursor:pointer;transition:background-color 160ms}
+@media (hover:hover){.btn:hover{background:var(--rose-d)}}
+.btn:active{transform:scale(.98)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--rose);background:transparent;color:var(--rose);font:700 16px "Noto Sans TC",sans-serif;letter-spacing:.06em;cursor:pointer;transition:background-color 160ms}
+@media (hover:hover){.ghost:hover{background:rgba(122,62,72,.07)}}
+h2{font:600 clamp(30px,3.4vw,46px)/1.3 "Noto Serif TC",serif;letter-spacing:.06em}
+.sub{color:var(--soft);font-size:16px}
+
+header{display:flex;align-items:center;gap:30px;padding-top:20px;padding-bottom:20px}
+header .logo{height:38px;width:auto;margin-right:auto}
+header nav{display:flex;gap:28px}
+header nav a{text-decoration:none;padding:10px 0;font-size:16px}
+@media (hover:hover){header nav a:hover{color:var(--rose)}}
+
+/* 首屏：大標題在左，Young 的話在右，下面一張橫幅照片 */
+.hero{padding-top:clamp(28px,6vw,88px)}
+.hero .top{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,6vw,96px);align-items:end}
+.hero .where{font-size:15px;color:var(--soft);letter-spacing:.08em}
+h1{font:600 clamp(44px,6.6vw,96px)/1.22 "Noto Serif TC",serif;letter-spacing:.06em;margin-top:18px}
+.hero blockquote{text-wrap:balance;font:500 clamp(20px,1.8vw,24px)/1.7 "Noto Serif TC",serif;color:var(--rose);letter-spacing:.04em;padding-left:20px;border-left:1px solid var(--rose)}
+.hero cite{display:block;margin-top:8px;font:400 14px "Noto Sans TC",sans-serif;color:var(--soft);font-style:normal;letter-spacing:.03em}
+.hero .lead{margin-top:26px}
+.hero .acts{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:28px}
+.hero .acts a.tel{font-weight:700;padding:10px 0;text-underline-offset:6px}
+.hero figure{margin-top:clamp(40px,6vw,80px)}
+.hero figcaption{padding-top:clamp(16px,3vw,48px)}
+.curls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,24px)}
+.curls img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px}
+.curls img:nth-child(2){translate:0 clamp(16px,3vw,48px)}
+.hero figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;color:var(--soft)}
+
+/* 預約卡：左邊一步一步選，右邊即時整理成一張卡 */
+.book{margin-top:clamp(72px,10vw,140px);padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px);background:var(--tint)}
+.book .head{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,6vw,96px);align-items:end}
+.book .cols{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,6vw,96px);align-items:start;margin-top:clamp(36px,5vw,56px)}
+fieldset{border:0;padding:30px 0;border-top:1px solid var(--line);min-width:0}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{float:left;width:100%;font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.06em}
+legend small{font:400 15px "Noto Sans TC",sans-serif;color:var(--soft);margin-left:10px;letter-spacing:.03em}
+legend+*{clear:both}
+.opt{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt:has(input:focus-visible){outline:2px solid var(--rose);outline-offset:3px}
+
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,18px);margin-top:18px}
+.who .opt{display:block;min-height:44px}
+.who .ph{display:block;aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line);transition:box-shadow 160ms}
+.who .ph img{width:100%;height:100%;object-fit:cover;transition:transform 400ms cubic-bezier(.2,.7,.2,1)}
+.who .any{display:flex;align-items:center;justify-content:center;height:100%;font:600 clamp(17px,1.6vw,22px) "Noto Serif TC",serif;color:var(--rose);letter-spacing:.1em}
+.who b{display:block;margin-top:10px;font:600 20px "Cormorant Garamond","Noto Serif TC",serif;letter-spacing:.06em}
+.who em{display:block;font-style:normal;font-size:13px;color:var(--soft);line-height:1.5}
+.who input:checked+.ph{box-shadow:0 0 0 2px var(--rose)}
+.who input:checked~b{color:var(--rose)}
+@media (hover:hover){.who .opt:hover img{transform:scale(1.04)}}
+
+.svc{margin-top:14px}
+.svc .opt{display:grid;grid-template-columns:22px 1fr auto;gap:16px;align-items:center;min-height:60px;padding:10px 16px;margin:0 -16px;border-radius:10px;transition:background-color 160ms}
+.svc .box{width:22px;height:22px;border:1.5px solid var(--rose);border-radius:4px;display:grid;place-items:center;transition:background-color 160ms}
+.svc .box::after{content:"";width:10px;height:6px;border:2px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform 160ms}
+.svc input:checked+.box{background:var(--rose)}
+.svc input:checked+.box::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.svc .opt:has(input:checked){background:var(--paper)}
+@media (hover:hover){.svc .opt:hover{background:rgba(251,246,244,.6)}}
+.svc .n b{font-weight:500}
+.svc .n small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+.svc .pr{font:600 22px "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums;text-align:right;white-space:nowrap}
+.svc .pr small{font:400 13px "Noto Sans TC",sans-serif;color:var(--soft);margin-left:2px}
+.svc .more{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.svc .more p{font-size:14px;color:var(--soft);padding:4px 0}
+
+.len{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,18px);margin-top:18px}
+.len .opt{display:block;padding:10px 10px 12px;border-radius:999px 999px 10px 10px;background:var(--paper);box-shadow:0 0 0 1px var(--line);transition:box-shadow 160ms}
+.len img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 4px 4px}
+.len b{display:block;margin-top:10px;font-weight:700;text-align:center}
+.len em{display:block;font-style:normal;font-size:13px;line-height:1.5;color:var(--soft);text-align:center}
+.len .opt:has(input:checked){box-shadow:0 0 0 2px var(--rose)}
+.len .opt:has(input:checked) b{color:var(--rose)}
+
+.days,.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+.slots{grid-template-columns:repeat(3,1fr);margin-top:10px}
+.days .opt span,.slots .opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:10px;background:var(--paper);box-shadow:0 0 0 1px var(--line);text-align:center;line-height:1.35;transition:background-color 160ms,color 160ms}
+.slots .opt span small{font:500 13px "Noto Sans TC",sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.days input:checked+span,.slots input:checked+span{background:var(--rose);color:var(--paper);box-shadow:none}
+.slots input:checked+span small{color:#F1DDD9}
+.days .opt span{font:600 20px "Noto Serif TC",serif}
+.hint{font-size:14px;color:var(--soft);margin-top:10px}
+
+.note-in{display:block;width:100%;margin-top:16px;min-height:56px;padding:12px 18px;border:0;border-bottom:1.5px solid var(--rose);background:var(--paper);border-radius:8px 8px 0 0;font:16px/1.6 "Noto Sans TC",sans-serif;color:var(--ink);letter-spacing:.03em}
+.note-in::placeholder{color:#8C767A}
+
+/* 整理好的卡 */
+.card{position:sticky;top:24px;background:var(--paper);border-radius:6px;padding:34px clamp(22px,2.6vw,38px) 30px;box-shadow:0 1px 0 rgba(43,29,32,.06),0 30px 60px -36px rgba(95,47,56,.45)}
+.card::before,.card::after{content:"";position:absolute;top:140px;width:22px;height:22px;border-radius:50%;background:var(--tint)}
+.card::before{left:-11px}.card::after{right:-11px}
+.card .ch{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:22px}
+.card .ch img{height:30px;width:auto}
+.card .ch span{font:600 15px "Noto Serif TC",serif;letter-spacing:.3em;color:var(--rose)}
+.card .tt{font:600 28px/1.4 "Noto Serif TC",serif;letter-spacing:.08em;padding-bottom:26px;border-bottom:1px dashed var(--line)}
+.card dl{display:grid;grid-template-columns:4.5em 1fr;gap:12px 14px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.card dt{font-size:14px;color:var(--soft);padding-top:2px}
+.card dd{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.card dd.empty{color:#6A5156;font-weight:400}
+.card .sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:20px}
+.card .sum span{font-size:15px;color:var(--soft)}
+.card .sum output{font:600 clamp(36px,3.2vw,46px)/1.1 "Cormorant Garamond","Noto Serif TC",serif;font-variant-numeric:lining-nums tabular-nums;color:var(--rose);text-align:right}
+.card .sum output small{font:500 15px "Noto Sans TC",sans-serif;margin-left:4px}
+.card .sum output.wait{font:500 16px "Noto Sans TC",sans-serif;color:var(--soft)}
+.card .fine{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.6}
+.card .acts{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:24px}
+
+/* 價目表 */
+.price{padding-top:clamp(72px,10vw,140px)}
+.price .head{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,6vw,96px);align-items:end}
+.mx{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.mx>div{padding:14px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mx .ch{font-weight:700;padding-top:18px;padding-bottom:18px}
+.mx .ch small{display:block;font-weight:400;font-size:14px;color:var(--soft);line-height:1.4}
+.mx .rh b{font:600 19px "Noto Serif TC",serif;letter-spacing:.06em}
+.mx .rh small{font-size:14px;color:var(--soft);line-height:1.4}
+.mx .cell{padding:6px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:56px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font:600 26px "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums;transition:background-color 160ms,color 160ms}
+.pick i{font:500 14px "Noto Sans TC",sans-serif;font-style:normal;color:var(--rose);opacity:0;transition:opacity 160ms}
+@media (hover:hover){.pick:hover{background:var(--paper)}.pick:hover i{opacity:1}}
+.pick[aria-pressed="true"]{background:var(--rose);color:var(--paper)}
+.pick[aria-pressed="true"] i{opacity:1;color:#F1DDD9}
+.mx .man{grid-column:1/-1;font-size:14px;color:var(--soft);border-bottom:0;padding-top:12px}
+.oth{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,72px)}
+.oth h3{grid-column:1/-1;font:600 22px "Noto Serif TC",serif;letter-spacing:.06em;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.oi{display:grid;grid-template-columns:1fr auto auto;gap:2px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.oi b{font-weight:500}
+.oi span{grid-column:1;font-size:14px;color:var(--soft);line-height:1.5}
+.oi .pr{grid-row:1/3;grid-column:2;font:600 24px "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.oi .pick{grid-row:1/3;grid-column:3;width:auto;min-height:44px;padding:0 16px;font:500 15px "Noto Sans TC",sans-serif;border:1px solid var(--rose);color:var(--rose);border-radius:999px}
+.oi .pick[aria-pressed="true"]{color:var(--paper)}
+.price .note{margin-top:28px;font-size:15px;color:var(--soft);max-width:46em}
+
+/* 設計師與作品：每人一列，照片和作品排在一起 */
+.team{padding-top:clamp(80px,11vw,160px)}
+.ppl{margin-top:clamp(32px,4vw,56px)}
+.pp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.pp .me img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.pp h3{margin-top:16px;font:600 40px/1.1 "Cormorant Garamond",serif;letter-spacing:.06em}
+.pp .me p{font-size:15px;color:var(--soft)}
+.pp .say{font:500 clamp(20px,1.9vw,26px)/1.7 "Noto Serif TC",serif;letter-spacing:.04em}
+.pp .say+.say{margin-top:14px}
+.pp cite{display:block;margin-top:14px;font-size:14px;color:var(--soft);font-style:normal}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);align-content:start}
+.wk img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.wk .wide{grid-column:span 2}
+.wk .wide img{aspect-ratio:3/2}
+.pp .words{grid-column:2;margin-bottom:clamp(8px,2vw,24px)}
+.pp .wk{grid-column:2;align-self:end}
+.pp .me{grid-row:1/span 2}
+.pp.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.pp.flip .me{grid-column:2;grid-row:1}
+.pp.flip .wk{grid-column:1;grid-row:1}
+
+/* 店資訊 */
+.visit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:end;padding-top:clamp(80px,11vw,160px);padding-bottom:clamp(64px,9vw,120px)}
+.visit img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 40%;border-radius:4px}
+.visit figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
+.visit p{margin-top:14px}
+.visit dl{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:10px 26px;padding-top:20px;border-top:1px solid var(--ink)}
+.visit dt{color:var(--soft)}
+.visit .off{color:var(--soft)}
+.visit .acts{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.visit .acts a.map{font-weight:700;padding:10px 0;text-underline-offset:6px}
+
+footer{border-top:1px solid var(--line);padding:30px var(--m) 120px;max-width:1280px;margin:0 auto;font-size:15px;color:var(--soft)}
+
+/* 不在預約卡附近時，底部一條小列提醒合計 */
+.bar{position:fixed;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:18px;padding:6px 6px 6px 24px;background:var(--rose-d);color:var(--paper);border-radius:999px;box-shadow:0 14px 30px -14px rgba(43,29,32,.6);transition:opacity 200ms,translate 200ms;z-index:5}
+.bar[hidden]{display:flex;opacity:0;translate:-50% 20px;pointer-events:none}
+.bar .btn{min-height:44px;background:var(--paper);color:var(--rose-d);padding:0 20px}
+.bar b{font:600 22px "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums;margin-left:6px}
+
+@media (max-width:900px){
+  header nav{display:none}
+  header .logo{height:32px}
+  header .btn{min-height:46px;padding:0 18px;font-size:15px}
+  .hero .top,.book .head,.book .cols,.price .head,.visit{grid-template-columns:1fr}
+  .hero .top{gap:30px}
+  .book .head{gap:10px}
+  .card{position:relative;top:0}
+  .len{grid-template-columns:1fr 1fr}
+  .mx{grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr))}
+  .mx>div{padding:12px 6px}
+  .mx .cell{padding:4px 2px}
+  .pick{justify-content:center;padding:0 4px;font-size:22px}
+  .pick i{display:none}
+  .mx .rh small{font-size:13px}
+  .oth{grid-template-columns:1fr}
+  .pp,.pp.flip{grid-template-columns:1fr}
+  .pp .me,.pp.flip .me{grid-row:auto;grid-column:auto;display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:end}
+  .pp .me h3{margin-top:0}
+  .pp .words,.pp .wk,.pp.flip .wk{grid-column:auto;grid-row:auto}
+  .wk{grid-template-columns:1fr 1fr}
+  .bar{left:10px;right:10px;translate:none;justify-content:space-between;padding-left:18px;gap:8px}
+  .bar[hidden]{translate:0 20px}
+}
+@media (max-width:420px){
+  .who{gap:6px}
+  .who b{font-size:17px}
+  .days{grid-template-columns:repeat(3,1fr)}
+  .card .acts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="wrap">
+  <img class="logo" src="img/own/logo.png" width="300" height="94" alt="TORMO HAIR SALON">
+  <nav aria-label="主選單"><a href="#book">預約卡</a><a href="#price">價目</a><a href="#team">設計師</a><a href="#visit">時間地點</a></nav>
+  <a class="btn" href="https://line.me/R/ti/p/@der3628m">加 LINE 預約</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="top">
+    <div>
+      <p class="where">台中南區・福田五街 16 號・週一公休</p>
+      <h1>先聽你說，<br>再動手。</h1>
+    </div>
+    <div>
+      <blockquote>「在動手之前，我更想先了解你的需求。」<cite>Young，2026 年 10 月在店家官網的文章</cite></blockquote>
+      <p class="lead">所以預約前，先填一張卡：想找哪位設計師、想做什麼、頭髮多長、哪天方便。參考價會照官網價目幫你算好，填完一鍵傳到 TORMO 的 LINE。</p>
+      <div class="acts"><a class="btn" href="#book">填預約卡</a><a class="tel num" href="tel:0422272002">04-2227-2002</a></div>
+    </div>
+  </div>
+  <figure>
+    <div class="curls">
+      <img src="img/own/book-curl-1.webp" width="547" height="732" alt="深棕色長髮，髮尾大波浪" fetchpriority="high">
+      <img src="img/own/book-curl-2.webp" width="547" height="732" alt="深棕色捲髮，蓬鬆的波浪">
+      <img src="img/own/book-curl-3.webp" width="547" height="732" alt="深色長髮，髮尾內彎的波浪">
+    </div>
+    <figcaption><span>店家官網上的捲髮作品</span><span>照片取自 tormo-salon.com</span></figcaption>
+  </figure>
+</section>
+
+<section class="book" id="book" aria-labelledby="bt">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="bt">預約前的一張卡</h2>
+      <p class="sub">都可以先不選，填多少算多少。邊選，卡片邊整理好，傳給店家後再約確切時間。</p>
+    </div>
+    <div class="cols">
+      <form id="f" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend>想找哪位設計師</legend>
+          <div class="who">
+            <label class="opt"><input type="radio" name="who" value="Young"><span class="ph"><img src="img/own/young.webp" width="439" height="585" alt=""></span><b>Young</b><em>美髮近 20 年</em></label>
+            <label class="opt"><input type="radio" name="who" value="Hedy"><span class="ph"><img src="img/own/hedy.webp" width="439" height="584" alt=""></span><b>Hedy</b></label>
+            <label class="opt"><input type="radio" name="who" value="Cherry"><span class="ph"><img src="img/own/cherry.webp" width="441" height="584" alt=""></span><b>Cherry</b></label>
+            <label class="opt"><input type="radio" name="who" value="都可以"><span class="ph"><span class="any">都可以</span></span><b>&nbsp;</b><em>看誰有空</em></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>想做什麼<small>可以多選</small></legend>
+          <div class="svc" id="svc"></div>
+        </fieldset>
+        <fieldset>
+          <legend>頭髮長度<small>燙、染、護照長度算</small></legend>
+          <div class="len" id="len"></div>
+        </fieldset>
+        <fieldset>
+          <legend>哪天方便</legend>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+          <p class="hint" id="hint">週二到週六 11:00–20:00・週日 11:00–18:00・週一公休</p>
+        </fieldset>
+        <fieldset>
+          <legend><label for="note">想要的樣子</label><small>一行就好</small></legend>
+          <input class="note-in" id="note" name="note" type="text" maxlength="60" placeholder="例如：自然的大波浪，回家好整理">
+        </fieldset>
+      </form>
+
+      <aside class="card" id="card" aria-label="整理好的預約卡">
+        <div class="ch"><img src="img/own/logo.png" width="300" height="94" alt="TORMO"><span>預約卡</span></div>
+        <p class="tt">你的預約內容</p>
+        <dl id="rows"></dl>
+        <div class="sum"><span>參考價合計</span><output id="sum" aria-live="polite"></output></div>
+        <p class="fine">照官網價目計算的參考價，實際依髮量、髮質現場說明。</p>
+        <div class="acts"><a class="btn" id="send" href="https://line.me/R/ti/p/@der3628m">傳 LINE 預約</a><button class="ghost" type="button" id="copy">複製內容</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="wrap price" id="price" aria-labelledby="pt">
+  <div class="head">
+    <h2 id="pt">完整價目</h2>
+    <p class="sub">照店家官網公布的價目。點價格會直接放進上面的預約卡。</p>
+  </div>
+  <div class="mx" id="mx"></div>
+  <div class="oth" id="oth"><h3>其他項目</h3></div>
+  <p class="note" id="pnote"></p>
+</section>
+
+<section class="wrap team" id="team" aria-labelledby="tt">
+  <h2 id="tt">設計師與作品</h2>
+  <div class="ppl">
+    <article class="pp">
+      <div class="me"><img src="img/own/young.webp" width="439" height="585" alt="設計師 Young" loading="lazy"><div><h3>Young</h3><p>從事美髮近 20 年</p></div></div>
+      <div class="words">
+        <p class="say">「好的髮型，不只是好看，而是適合你。」</p>
+        <p class="say">「我不只在意當下做出來的效果，更在意你回家之後，好不好整理。」</p>
+        <cite>Young，2026 年 10 月在店家官網的文章</cite>
+      </div>
+      <div class="wk">
+        <img src="img/own/w-young-10.webp" width="768" height="1024" alt="深棕色大波浪長髮" loading="lazy">
+        <img src="img/own/w-young-9.webp" width="900" height="1478" alt="淡紫灰色直長髮" loading="lazy">
+        <img src="img/own/w-young-3.webp" width="900" height="1350" alt="短捲髮" loading="lazy">
+        <img src="img/own/w-young-12.webp" width="900" height="1200" alt="深色長捲髮" loading="lazy">
+      </div>
+    </article>
+    <article class="pp flip">
+      <div class="me"><img src="img/own/hedy.webp" width="439" height="584" alt="設計師 Hedy" loading="lazy"><div><h3>Hedy</h3></div></div>
+      <div class="wk">
+        <img src="img/own/w-hedy-1.webp" width="900" height="1581" alt="齊瀏海短髮" loading="lazy">
+        <img src="img/own/w-hedy-2.webp" width="900" height="1200" alt="長捲髮" loading="lazy">
+        <img src="img/own/w-hedy-4.webp" width="900" height="1585" alt="深棕色長捲髮" loading="lazy">
+        <img src="img/own/w-hedy-3.webp" width="900" height="1200" alt="黑色齊瀏海" loading="lazy">
+      </div>
+    </article>
+    <article class="pp">
+      <div class="me"><img src="img/own/cherry.webp" width="441" height="584" alt="設計師 Cherry" loading="lazy"><div><h3>Cherry</h3></div></div>
+      <div class="wk">
+        <img src="img/own/w-cherry-1.webp" width="900" height="1570" alt="棕色長捲髮" loading="lazy">
+        <img src="img/own/w-cherry-2.webp" width="900" height="1600" alt="長髮" loading="lazy">
+        <img src="img/own/w-cherry-3.webp" width="768" height="1024" alt="棕色捲髮，背面" loading="lazy">
+        <img src="img/own/w-cherry-4.webp" width="868" height="1543" alt="長捲髮" loading="lazy">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap visit" id="visit" aria-labelledby="vt">
+  <figure>
+    <img src="img/own/desk.webp" width="1000" height="1000" alt="TORMO 店內：落地窗、陽光照在灰泥牆，白色弧形櫃台有一條黃銅" loading="lazy">
+    <figcaption>店裡的櫃台</figcaption>
+  </figure>
+  <div>
+    <h2 id="vt">店在福田五街</h2>
+    <p>在豐邑建設「閱文心」。品牌前身是一中商圈的 YONISALON，搬到南區後成立 TORMO。</p>
+    <dl>
+      <dt>地址</dt><dd>台中市南區福田五街 16 號</dd>
+      <dt>週二到週六</dt><dd class="num">11:00–20:00</dd>
+      <dt>週日</dt><dd class="num">11:00–18:00</dd>
+      <dt>週一</dt><dd class="off">公休</dd>
+      <dt>電話</dt><dd class="num"><a href="tel:0422272002">04-2227-2002</a><br><a href="tel:0922498128">0922-498-128</a></dd>
+      <dt>LINE</dt><dd>@der3628m</dd>
+    </dl>
+    <div class="acts"><a class="btn" href="https://line.me/R/ti/p/@der3628m">加 LINE 預約</a><a class="map" id="map" href="#">Google 地圖導航</a></div>
+  </div>
+</section>
+</main>
+
+<footer>提案用示範網站，非店家官方網站。價目、照片和文字取自 TORMO HAIR SALON 官網（tormo-salon.com）。</footer>
+
+<div class="bar" id="bar" hidden><span>預約卡<b id="barsum"></b></span><a class="btn" href="#book">看預約卡</a></div>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+  const $=id=>document.getElementById(id),f=$('f'),fmt=n=>n.toLocaleString('en-US');
+  const hi=t=>+t.split('–').pop().replace(/,/g,'');
+  // 卡片上的項目：燙染護照長度算，其他照 OTHER（剪髮是範圍，合計也給範圍）
+  const IT={};
+  SERV.forEach(s=>IT[s.k]={n:s.name,sub:s.sub,s});
+  [['cut',0],['kid',1],['part',2],['mperm',3],['mdye',4]].forEach(([k,i])=>{const o=OTHER[i];IT[k]={n:o[0],sub:o[3],lo:o[2],hi:hi(o[1]),txt:o[1]}});
+  const MAIN=['perm','dye','care','cut','part'],MORE=['kid','mperm','mdye'];
+  const DAYS=['二','三','四','五','六','日'];
+  const SLOTS=[['上午','11:00–12:00'],['下午','12:00–18:00'],['晚上','18:00–20:00']];
+  const lenName=k=>LENGTHS.find(l=>l.k===k).name;
+
+  const row=k=>`<label class="opt"><input type="checkbox" name="svc" value="${k}"><span class="box"></span><span class="n"><b>${IT[k].n}</b><small>${IT[k].sub}</small></span><span class="pr" data-k="${k}"></span></label>`;
+  $('svc').innerHTML=MAIN.map(row).join('')+`<div class="more"><p>兒童、男生短髮</p>${MORE.map(row).join('')}</div>`;
+  $('len').innerHTML=LENGTHS.map(l=>`<label class="opt"><input type="radio" name="len" value="${l.k}"><img src="img/own/book-len-${l.k}.webp" width="208" height="260" alt="" loading="lazy"><b>${l.name}</b><em>${l.note}</em></label>`).join('');
+  $('days').innerHTML=DAYS.map(d=>`<label class="opt"><input type="radio" name="day" value="週${d}"><span>${d}</span></label>`).join('');
+
+  const drawSlots=()=>{const d=f.day.value,keep=f.slot?f.slot.value:'';
+    const list=d==='週日'?SLOTS.slice(0,2):SLOTS; // 週日 18:00 打烊，沒有晚上
+    $('slots').innerHTML=list.map(([n,t])=>`<label class="opt"><input type="radio" name="slot" value="${n}"${n===keep?' checked':''}><span>${n}<small>${t}</small></span></label>`).join('');
+    $('hint').textContent=d==='週日'?'週日 11:00–18:00，沒有晚上時段。':'週二到週六 11:00–20:00・週日 11:00–18:00・週一公休';};
+
+  const range=(k,L)=>IT[k].s?(L?[IT[k].s.p[L],IT[k].s.p[L]]:null):[IT[k].lo,IT[k].hi];
+  const state=()=>({who:f.who.value,len:f.len.value,day:f.day.value,slot:f.slot?f.slot.value:'',note:$('note').value.trim(),
+    svc:[...f.querySelectorAll('[name=svc]:checked')].map(i=>i.value)});
+  const total=s=>{let lo=0,h=0,wait=[];s.svc.forEach(k=>{const r=range(k,s.len);if(r){lo+=r[0];h+=r[1]}else wait.push(IT[k].n)});return {lo,h,wait}};
+  const text=s=>{const t=total(s);return ['TORMO 預約',
+    '設計師：'+(s.who||'還沒選'),'項目：'+(s.svc.map(k=>IT[k].n).join('、')||'還沒選'),'長度：'+(s.len?lenName(s.len):'還沒選'),
+    '時段：'+((s.day+' '+s.slot).trim()||'還沒選'),s.note?'想要的樣子：'+s.note:'',
+    s.svc.length&&!t.wait.length?`參考價：約 ${fmt(t.lo)}${t.h>t.lo?'–'+fmt(t.h):''} 元`:''].filter(Boolean).join('\n')};
+
+  const render=()=>{const s=state(),t=total(s);
+    MAIN.concat(MORE).forEach(k=>{const el=f.querySelector(`.pr[data-k="${k}"]`),r=range(k,s.len);
+      el.innerHTML=IT[k].s&&!s.len?`${fmt(IT[k].s.p.s)}<small>起</small>`:IT[k].txt||fmt(r[0])});
+    const v=(x)=>x?`<dd>${x}</dd>`:'<dd class="empty">還沒選</dd>';
+    const esc=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+    $('rows').innerHTML='<dt>設計師</dt>'+v(s.who)+'<dt>項目</dt>'+v(s.svc.map(k=>IT[k].n).join('、'))+'<dt>長度</dt>'+v(s.len&&lenName(s.len))+
+      '<dt>時段</dt>'+v((s.day+' '+s.slot).trim())+'<dt>想要的</dt>'+v(s.note&&esc(s.note));
+    const o=$('sum');
+    if(!s.svc.length){o.className='wait';o.textContent='選了項目就會算'}
+    else if(t.wait.length){o.className='wait';o.textContent=`選長度後算${t.wait.join('、')}`}
+    else{o.className='';o.innerHTML=`${fmt(t.lo)}${t.h>t.lo?'–'+fmt(t.h):''}<small>元</small>`}
+    $('barsum').textContent=s.svc.length&&!t.wait.length?fmt(t.lo)+(t.h>t.lo?' 起':''):s.svc.length+' 項';
+    // LINE 官方帳號的訊息網址：打開聊天室並帶入整理好的文字
+    $('send').href='https://line.me/R/oaMessage/'+SHOP.line+'/?'+encodeURIComponent(text(s));
+    document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',s.svc.includes(b.dataset.k)&&(!b.dataset.l||b.dataset.l===s.len)));
+    showBar();};
+
+  // 價目表：點價格＝選這個長度＋勾這個項目
+  $('mx').innerHTML='<div class="ch">長度</div>'+SERV.map(s=>`<div class="ch">${s.name}<small>${s.sub}</small></div>`).join('')+
+    LENGTHS.map(l=>`<div class="rh"><b>${l.name}</b><small>${l.note}</small></div>`+SERV.map(s=>`<div class="cell"><button class="pick" type="button" data-k="${s.k}" data-l="${l.k}" aria-label="${s.name}・${l.name} ${s.p[l.k]} 元，放進預約卡">${fmt(s.p[l.k])}<i>選</i></button></div>`).join('')).join('')+
+    `<p class="man">男生短髮燙 ${fmt(SERV[0].man)}・男生短髮染 ${fmt(SERV[1].man)}，在下面的其他項目。</p>`;
+  $('oth').insertAdjacentHTML('beforeend',[['cut',0],['kid',1],['part',2],['mperm',3],['mdye',4]].map(([k,i])=>`<div class="oi"><b>${OTHER[i][0]}</b><span>${OTHER[i][3]}</span><span class="pr">${OTHER[i][1]}</span><button class="pick" type="button" data-k="${k}">放進預約卡</button></div>`).join(''));
+  $('pnote').textContent=NOTE;
+  $('map').href=SHOP.map;
+
+  $('price').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
+    const box=f.querySelector(`[name=svc][value="${b.dataset.k}"]`),on=b.getAttribute('aria-pressed')==='true';
+    if(b.dataset.l&&!on){f.querySelector(`[name=len][value="${b.dataset.l}"]`).checked=true;box.checked=true}else box.checked=!on;
+    render()});
+  f.addEventListener('change',e=>{if(e.target.name==='day')drawSlots();render()});
+  $('note').addEventListener('input',render);
+
+  $('copy').addEventListener('click',e=>{const b=e.currentTarget,done=m=>{b.textContent=m;setTimeout(()=>b.textContent='複製內容',1600)};
+    navigator.clipboard?navigator.clipboard.writeText(text(state())).then(()=>done('已複製'),()=>done('請長按卡片複製')):done('請長按卡片複製')});
+
+  let cardSeen=true;
+  const showBar=()=>{$('bar').hidden=cardSeen||!state().svc.length};
+  new IntersectionObserver(([en])=>{cardSeen=en.isIntersecting||en.boundingClientRect.top>innerHeight;showBar()}).observe($('card'));
+
+  drawSlots();render();
+}
+</script>
+</body></html>
