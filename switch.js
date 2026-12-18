@@ -26,3 +26,18 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   st.textContent='@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}[id]{scroll-margin-top:16px}';
   document.head.append(st);
 }
+// 手機版：把頁首的選單複製成一條黏在畫面上方的列，捲到哪一段就標出那一段
+{
+  const src=document.querySelector('header nav');
+  if(src){
+    const bar=src.cloneNode(true);bar.className='mnav';bar.setAttribute('aria-label','主選單');
+    let bg=getComputedStyle(document.body).backgroundColor;
+    if(bg==='rgba(0, 0, 0, 0)'||bg==='transparent')bg=getComputedStyle(document.documentElement).backgroundColor;
+    const st=document.createElement('style');
+    st.textContent='.mnav{display:none}@media (max-width:860px){.mnav{display:flex;justify-content:space-around;position:sticky;top:0;z-index:4;background:'+bg+';border-bottom:1px solid rgba(0,0,0,.12);padding:0 4px}.mnav a{display:flex;align-items:center;min-height:48px;padding:0 8px;font-size:16px;color:inherit;text-decoration:none;border-bottom:2px solid transparent;transition:border-color 200ms}.mnav a[aria-current]{border-bottom-color:currentColor;font-weight:700}[id]{scroll-margin-top:60px}}';
+    document.head.append(st);src.closest('header').after(bar);
+    const links=[...bar.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-30% 0px -60% 0px'});
+    secs.forEach(s=>io.observe(s));
+  }
+}
