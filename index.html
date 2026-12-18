@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/own/logo.png"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>TORMO HAIR SALON｜台中南區剪燙染（示範網站）</title>
 <meta name="description" content="台中南區福田五街的美髮沙龍。燙髮含剪 3,300 起、染髮 2,200 起，價格依髮長寫清楚，加 LINE 預約。">
@@ -26,20 +26,39 @@ header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;padding:10px 0;font-size:16px}
 @media (hover:hover){header nav a:hover{color:var(--brass)}}
 
-/* 首屏：左邊字，右邊照片裁成拱門 */
-.hero{display:grid;grid-template-columns:6fr 5fr;gap:clamp(28px,6vw,96px);align-items:end;padding-top:clamp(16px,4vw,48px);padding-bottom:clamp(56px,8vw,104px)}
-.hero .where{font-size:15px;color:var(--soft)}
-h1{font-size:clamp(38px,5vw,68px);line-height:1.3;letter-spacing:.06em;margin-top:14px}
-.hero .lead{margin-top:22px;max-width:28em}
-.hero .acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
-.hero .acts a.tel{font-weight:700;padding:10px 0;text-underline-offset:6px}
-.from{display:flex;gap:clamp(20px,4vw,48px);margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
-.from span{display:block;font-size:15px;color:var(--soft)}
-.from b{font:600 clamp(34px,3.6vw,44px)/1.1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
-.from b small{font:500 15px "Noto Sans TC",sans-serif;margin-left:3px}
-.arch{border-radius:999px 999px 8px 8px;overflow:hidden;background:#cfc8bf}
+/* 首屏：店名特大、左右分開，拱門照片站在中間；往下捲時字往兩邊散開、照片微微推近 */
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,28px);max-width:1440px;margin:0 auto;padding:clamp(8px,2vw,24px) var(--m) clamp(64px,8vw,112px);min-height:calc(100svh - 120px);align-content:start;overflow:hidden}
+.mega{grid-column:1/-1;grid-row:1;display:flex;justify-content:space-between;align-self:start;font:500 clamp(120px,24vw,360px)/.8 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--brass-l);margin-top:clamp(10px,3vw,40px);pointer-events:none;user-select:none}
+.mega span{display:block}
+.hero .pic{grid-column:5/9;grid-row:1;align-self:start;margin-top:clamp(40px,7vw,110px);position:relative;z-index:1}
+.arch{border-radius:999px 999px 8px 8px;overflow:hidden;background:#cfc8bf;box-shadow:0 40px 80px -50px rgba(36,32,28,.6)}
 .arch img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:30% 50%}
-.hero figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
+.hero figcaption{margin-top:10px;font-size:14px;color:var(--soft);text-align:center}
+.hero .copy{grid-column:1/5;grid-row:1;align-self:end;padding-bottom:8px;position:relative;z-index:1}
+.hero .where{font-size:15px;color:var(--soft)}
+h1{font-size:clamp(34px,3.6vw,54px);line-height:1.35;letter-spacing:.06em;margin-top:12px}
+.hero .side{grid-column:9/13;grid-row:1;align-self:end;padding-bottom:8px;position:relative;z-index:1}
+.hero .lead{font-size:16px;max-width:26em}
+.hero .acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:24px}
+.hero .acts a.tel{font-weight:700;padding:10px 0;text-underline-offset:6px}
+.from{display:flex;gap:clamp(16px,2.4vw,32px);margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.from span{display:block;font-size:14px;color:var(--soft)}
+.from b{font:600 clamp(30px,2.6vw,40px)/1.1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.from b i{font-style:normal}
+.from b small{font:500 14px "Noto Sans TC",sans-serif;margin-left:3px}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .mega span{animation:linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+    .mega span:first-child{animation-name:spread-l}.mega span:last-child{animation-name:spread-r}
+    .hero .pic{animation:push linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+  }
+}
+@keyframes spread-l{to{transform:translateX(-14vw);opacity:.2}}
+@keyframes spread-r{to{transform:translateX(14vw);opacity:.2}}
+@keyframes push{to{transform:translateY(-6%) scale(1.06)}}
+@media (prefers-reduced-motion:no-preference){.mega{animation:rise-big 1.2s cubic-bezier(.16,1,.3,1) both}}
+@keyframes rise-big{from{opacity:0;transform:translateY(18%)}}
 
 /* 價目：先選長度 */
 .price{background:var(--paper);padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px)}
@@ -99,7 +118,7 @@ h2{font-size:clamp(30px,3.4vw,46px);line-height:1.3;letter-spacing:.06em}
 
 /* 店裡＋資訊 */
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px)}
-.visit img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.visit .ph{border-radius:8px}.visit img{width:100%;aspect-ratio:1;object-fit:cover}
 .visit p{margin-top:14px}
 .visit dl{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;padding-top:18px;border-top:1px solid var(--line)}
 .visit dt{color:var(--soft)}
@@ -116,9 +135,11 @@ footer{border-top:1px solid var(--line);padding:30px var(--m) 130px;max-width:12
 @media (max-width:860px){
   header nav{display:none}
   header .logo{height:34px}
-  .hero{grid-template-columns:1fr}
-  .hero .pic{order:-1}
-  .arch img{aspect-ratio:1}
+  .hero{min-height:0;row-gap:24px}
+  .mega{font-size:25vw;margin-top:4px}
+  .hero .pic{grid-column:3/11;margin-top:13vw}
+  .hero .copy,.hero .side{grid-column:1/-1;grid-row:auto}
+  .hero .copy{text-align:center}
   .price .head{grid-template-columns:1fr;gap:10px}
   .len{grid-template-columns:1fr 1fr}
   .serv{grid-template-columns:1fr}
@@ -142,28 +163,31 @@ footer{border-top:1px solid var(--line);padding:30px var(--m) 130px;max-width:12
 </header>
 
 <main>
-<section class="wrap hero">
-  <div>
+<section class="hero" aria-labelledby="h1">
+  <p class="mega lat" aria-hidden="true"><span>TOR</span><span>MO</span></p>
+  <figure class="pic">
+    <div class="arch" data-par><img src="img/own/arch.webp" width="820" height="1000" alt="TORMO 入口的灰泥拱門，牆上直排亮著 TORMO 字樣" fetchpriority="high"></div>
+    <figcaption>店門口的拱門</figcaption>
+  </figure>
+  <div class="copy">
     <p class="where">台中南區・福田五街 16 號・週一公休</p>
-    <h1 class="serif">剪、燙、染，<br>價格先寫清楚。</h1>
+    <h1 class="serif" id="h1" data-lines>剪、燙、染，<br>價格先寫清楚。</h1>
+  </div>
+  <div class="side">
     <p class="lead">TORMO 的前身是一中商圈的 YONISALON，現在搬到南區。燙髮含剪、染髮含頭皮隔離，照頭髮長度分四種價格，來之前就知道大概多少。</p>
     <div class="from">
-      <div><span>燙髮・含剪</span><b class="num">3,300<small>起</small></b></div>
-      <div><span>染髮</span><b class="num">2,200<small>起</small></b></div>
-      <div><span>剪髮・含洗</span><b class="num">600<small>起</small></b></div>
+      <div><span>燙髮・含剪</span><b class="num"><i data-count>3,300</i><small>起</small></b></div>
+      <div><span>染髮</span><b class="num"><i data-count>2,200</i><small>起</small></b></div>
+      <div><span>剪髮・含洗</span><b class="num"><i data-count>600</i><small>起</small></b></div>
     </div>
     <div class="acts"><a class="btn" href="#price">看我的長度多少錢</a><a class="tel num" href="tel:0422272002">04-2227-2002</a></div>
   </div>
-  <figure class="pic">
-    <div class="arch"><img src="img/own/arch.webp" width="820" height="1000" alt="TORMO 入口的灰泥拱門，牆上直排亮著 TORMO 字樣" fetchpriority="high"></div>
-    <figcaption>店門口的拱門</figcaption>
-  </figure>
 </section>
 
 <section class="price" id="price" aria-labelledby="pt">
   <div class="wrap">
     <div class="head">
-      <h2 id="pt" class="serif">先選你的頭髮長度</h2>
+      <h2 id="pt" class="serif" data-lines>先選你的頭髮長度</h2>
       <p>價格照店家官網公布的價目，都是參考價，髮量、髮質不同會現場說明。按「加進清單」，再一次傳 LINE 預約。</p>
     </div>
     <div class="len" id="len" role="group" aria-label="頭髮長度"></div>
@@ -174,7 +198,7 @@ footer{border-top:1px solid var(--line);padding:30px var(--m) 130px;max-width:12
 </section>
 
 <section class="wrap team" id="team" aria-labelledby="tt">
-  <h2 id="tt" class="serif">三位設計師</h2>
+  <h2 id="tt" class="serif" data-lines>三位設計師</h2>
   <div class="people">
     <figure><a href="#works" data-go="Young"><img src="img/own/young.webp" width="439" height="585" alt="設計師 Young" loading="lazy"><h3>Young</h3></a><p>從事美髮近 20 年</p></figure>
     <figure><a href="#works" data-go="Hedy"><img src="img/own/hedy.webp" width="439" height="584" alt="設計師 Hedy" loading="lazy"><h3>Hedy</h3></a></figure>
@@ -187,9 +211,9 @@ footer{border-top:1px solid var(--line);padding:30px var(--m) 130px;max-width:12
 </section>
 
 <section class="wrap works" id="works" aria-labelledby="wt">
-  <h2 id="wt" class="serif">作品</h2>
+  <h2 id="wt" class="serif" data-lines>作品</h2>
   <div class="who" id="who" role="group" aria-label="看哪位設計師的作品"><button type="button" data-w="" aria-pressed="true">全部</button><button type="button" data-w="Young" aria-pressed="false">Young</button><button type="button" data-w="Hedy" aria-pressed="false">Hedy</button><button type="button" data-w="Cherry" aria-pressed="false">Cherry</button></div>
-  <div class="grid">
+  <div class="grid" data-zoom-group>
     <figure><img src="img/own/w-young-1.webp" width="900" height="1200" alt="深棕色長捲髮，背面" loading="lazy"><figcaption>Young</figcaption></figure>
     <figure><img src="img/own/w-hedy-1.webp" width="900" height="1581" alt="齊瀏海短髮" loading="lazy"><figcaption>Hedy</figcaption></figure>
     <figure><img src="img/own/w-young-4.webp" width="900" height="1600" alt="紅色長髮" loading="lazy"><figcaption>Young</figcaption></figure>
@@ -210,9 +234,9 @@ footer{border-top:1px solid var(--line);padding:30px var(--m) 130px;max-width:12
 </section>
 
 <section class="wrap visit" id="visit" aria-labelledby="vt">
-  <img src="img/own/desk.webp" width="1000" height="1000" alt="TORMO 店內：落地窗、陽光照在灰泥牆，白色弧形櫃台有一條黃銅" loading="lazy">
+  <div class="ph" data-par><img src="img/own/desk.webp" width="1000" height="1000" alt="TORMO 店內：落地窗、陽光照在灰泥牆，白色弧形櫃台有一條黃銅" loading="lazy"></div>
   <div>
-    <h2 id="vt" class="serif">店在福田五街</h2>
+    <h2 id="vt" class="serif" data-lines>店在福田五街</h2>
     <p>在豐邑建設「閱文心」。先加 LINE 或打電話，約好時間和設計師。</p>
     <dl>
       <dt>地址</dt><dd>台中市南區福田五街 16 號</dd>
@@ -231,6 +255,7 @@ footer{border-top:1px solid var(--line);padding:30px var(--m) 130px;max-width:12
 
 <script src="menu.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 <script>
 {
   let L='m';const picked=new Map();
