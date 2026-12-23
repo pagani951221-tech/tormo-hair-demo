@@ -1,0 +1,7 @@
+TORMO 髮廊示範網站（嘿皮製作，非店家官方網站）
+
+照片、價目、地址、時間和文字：取自店家官網 tormo-salon.com。照片要正式使用前，先問店家同意，有客人的照片也要問客人。
+TORMO 字樣：照店家官網的商標重新描成向量
+頭髮的畫面：用 Blender 5.2（Cycles）自己建模、算圖，示意用
+字體：Belleza、Chocolate Classical Sans（Google Fonts，SIL OFL）
+平滑捲動：Lenis（MIT）

@@ -1,6 +1,6 @@
 // 換風格：五個頁面互相切換。放在頁面最上面一條細細的列，不浮在內容上。
 {
-  const S=[['index.html','拱門'],['s-card.html','價目卡'],['s-sun.html','光影'],['s-sign.html','招牌'],['s-book.html','預約卡']];
+  const S=[['index.html','髮色'],['s-arch.html','拱門'],['s-card.html','價目卡'],['s-sun.html','光影'],['s-sign.html','招牌'],['s-book.html','預約卡']];
   const here=(location.pathname.split('/').pop()||'index.html');
   const bar=document.createElement('nav');
   bar.setAttribute('aria-label','換風格');
