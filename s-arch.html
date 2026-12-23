@@ -140,6 +140,8 @@ footer{border-top:1px solid var(--line);padding:30px var(--m) 130px;max-width:12
 .cart .btn{flex:none;white-space:nowrap;min-height:44px;background:var(--paper);color:var(--ink)}
 .cart .copy{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:var(--paper);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
 
+/* 平板橫放：說明字從大英文字下面開始，不疊在字上 */
+@media (min-width:861px) and (max-width:1199px){.hero .side{padding-top:calc(22.2vw + 16px)}.from{gap:14px}.from span{white-space:nowrap}}
 @media (max-width:860px){
   header nav{display:none}
   header .logo{height:34px}
