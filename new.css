@@ -78,3 +78,6 @@ li,dd,figcaption,p{text-wrap-style:pretty}
 /* 上面換風格那條：整頁往下移 44px，頁首才不會被蓋到 */
 body{position:relative;margin-top:44px}.skip:not(:focus){top:-140px}
 .swb{position:absolute;z-index:20;left:0;right:0;top:-44px;height:44px;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:0 max(12px,calc((100vw - 1280px)/2 + 18px));background:#1C1E1C;color:#C9CCC6;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;scrollbar-width:none}.swb::-webkit-scrollbar{display:none}.swb span{padding-right:10px}.swb>*{flex:none}.swb a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}.swb a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* 牆變暖色，店名改深一點 */
+h1{color:#5A3B1E}
