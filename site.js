@@ -3,7 +3,7 @@ const HC=['brown','red','copper','ash'],HB=$('.films'),DY=$$('.dye button');let 
 const HV=HC.map(c=>{const v=clip('m/'+c,{loop:true});HB.append(v);return v});
 HV[0].classList.add('on');HV[0].style.zIndex=1;
 seen(HB,on=>{vis=on;if(!on)HV.forEach(v=>v.pause());else if(!RM){load(HV[hc]);play(HV[hc])}});
-HV[0].addEventListener('playing',()=>HV.forEach(load),{once:true});
+HV[0].addEventListener('seeked',()=>HV.forEach(load),{once:true}); // 播完一圈（跳回開頭）才載別的顏色，不跟第一支搶頻寬
 const dye=i=>{if(i==hc)return;const a=HV[hc],b=HV[i];hc=i;DY.forEach((e,j)=>e.setAttribute('aria-pressed',j==i));
   const under=()=>HV.forEach(o=>{if(+o.style.zIndex<+b.style.zIndex){o.classList.remove('on','flow');o.pause()}});
   if(RM){b.style.zIndex=++hz;b.classList.add('on');under();return}
